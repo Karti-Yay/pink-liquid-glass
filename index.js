@@ -9,7 +9,6 @@
     surfaces: true,
     borders: true,
     highlights: true,
-    pressEffect: true,
   };
   for (const key in defaults) storage[key] ??= defaults[key];
 
@@ -21,6 +20,17 @@
     "borderBottomRightRadius",
   ];
   const flatten = ReactNative.StyleSheet.flatten;
+
+  const glassColor = color => {
+    if (typeof color !== "string") return color;
+    const match = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(color);
+    if (!match) return color;
+
+    const alpha = match[2] ? parseInt(match[2], 16) / 255 : 1;
+    if (alpha < 0.08) return color;
+    const glassAlpha = Math.round(alpha * 0.78 * 255).toString(16).padStart(2, "0");
+    return `#${match[1]}${glassAlpha}`;
+  };
 
   const rewrite = style => {
     if (style == null) return style;
@@ -37,18 +47,21 @@
         : largest,
       0,
     );
+    const isCircle =
+      typeof flat.width === "number" &&
+      flat.width === flat.height &&
+      radius >= flat.width / 2 - 1;
 
     const extra = {};
 
-    if (storage.surfaces && radius >= 6 && flat.backgroundColor != null) {
+    if (storage.surfaces && !isCircle && radius >= 6 && flat.backgroundColor != null) {
+      extra.backgroundColor = glassColor(flat.backgroundColor);
       extra.borderRadius = storage.borders ? 18 : radius;
 
       if (storage.borders) {
         extra.borderWidth = 1;
         extra.borderColor = "#ffe6f0b8";
       }
-
-      extra.overflow = "hidden";
 
       if (ReactNative.Platform.OS === "android") {
         extra.elevation = storage.highlights ? 4 : 2;

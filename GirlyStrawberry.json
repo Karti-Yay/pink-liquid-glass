@@ -75,8 +75,8 @@
   },
   "background": {
     "url": "https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm00NzItMTFkLmpwZw.jpg",
-    "blur": 0.45,
-    "alpha": 0.2,
+    "blur": 14,
+    "alpha": 0.4,
     "size": "cover",
     "position": "center"
   },

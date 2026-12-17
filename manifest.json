@@ -2,8 +2,8 @@
   "name": "Pink Liquid Glass",
   "description": "Adds pink translucent, frosted, glossy surfaces to the Girly Strawberry Discord theme.",
   "authors": [{ "name": "Karti-Yay", "id": "0" }],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "main": "index.js",
-  "hash": "pink-liquid-glass-1.1.0",
+  "hash": "pink-liquid-glass-1.2.0",
   "vendetta": { "icon": "ic_gift" }
 }

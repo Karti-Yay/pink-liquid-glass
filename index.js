@@ -28,7 +28,7 @@
 
     const alpha = match[2] ? parseInt(match[2], 16) / 255 : 1;
     if (alpha < 0.08) return color;
-    const glassAlpha = Math.round(alpha * 0.78 * 255).toString(16).padStart(2, "0");
+    const glassAlpha = Math.round(alpha * 0.68 * 255).toString(16).padStart(2, "0");
     return `#${match[1]}${glassAlpha}`;
   };
 
